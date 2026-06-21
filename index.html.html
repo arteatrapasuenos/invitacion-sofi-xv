@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis XV Años - Sofía</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Lora (Sofisticada/Cuerpo), Playfair Display (Títulos), Great Vibes (Cursiva) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons (Íconos finos y elegantes) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'verde-oscuro': '#0A1C15',
+                        'verde-medio': '#1B4332',
+                        'dorado': '#D4AF37',
+                        'dorado-claro': '#F3E5AB',
+                        'dorado-brillante': '#FFDF00',
+                        'rosa-viejo': '#D4A5A5',
+                    },
+                    fontFamily: {
+                        sans: ['Lora', 'serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        cursive: ['Great Vibes', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --verde-oscuro: #0A1C15;
+            --dorado: #D4AF37;
+        }
+
+        body {
+            background-color: var(--verde-oscuro);
+            color: white;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Ocultar scrollbar pero permitir scroll */
+        ::-webkit-scrollbar { width: 0px; background: transparent; }
+
+        /* Degradado Dorado Textos */
+        .text-gold-gradient {
+            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Glassmorphism */
+        .glass-card {
+            background: rgba(20, 40, 30, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        /* Botones Premium */
+        .btn-gold {
+            background: linear-gradient(135deg, #BF953F, #AA771C);
+            color: #0A1C15;
+            border: 1px solid #FCF6BA;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #D4AF37;
+            border: 1px solid #D4AF37;
+            transition: all 0.3s ease;
+        }
+        .btn-outline:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        /* Animaciones */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Luciérnagas (Fireflies) */
+        .firefly {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: #FFDF00;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #FFDF00, 0 0 20px #FFDF00;
+            animation: float 10s infinite linear;
+            opacity: 0;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        /* Overlay Background */
+        .bg-overlay {
+            background: radial-gradient(circle at center, rgba(10, 28, 21, 0.4) 0%, rgba(10, 28, 21, 0.9) 100%),
+                        url('https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=1000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body class="bg-overlay text-white font-sans antialiased selection:bg-dorado selection:text-verde-oscuro">
+
+    <!-- Audio Oculto -->
+    <audio id="bg-music" loop>
+        <!-- Ruta a la música (https://youtu.be/flv8AEWrRMI?si=K-HQt3KXOncGw9fu) -->
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- PANTALLA DE INGRESO (INTERACTIVA) -->
+    <div id="welcome-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-verde-oscuro/95 backdrop-blur-md px-6 transition-opacity duration-1000">
+        <div class="glass-card p-10 rounded-3xl max-w-sm w-full text-center border-t border-dorado/30 relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-32 h-32 bg-dorado/10 rounded-full blur-2xl"></div>
+            
+            <i class="ph-light ph-sparkle text-5xl text-dorado mb-6"></i>
+            <h2 class="font-serif text-3xl text-gold-gradient mb-4">Mis XV Años</h2>
+            <h1 class="font-cursive text-5xl text-rose-200 mb-8">Sofía</h1>
+            
+            <p class="text-white/80 font-light mb-8 text-lg">¿Deseas ingresar con música?</p>
+            
+            <div class="flex flex-col gap-4">
+                <button onclick="enterInvitation(true)" class="btn-gold font-bold py-3 px-8 rounded-full text-sm uppercase tracking-widest w-full flex items-center justify-center gap-2">
+                    <i class="ph ph-music-notes text-lg"></i> Sí, ingresar con música
+                </button>
+                <button onclick="enterInvitation(false)" class="btn-outline font-semibold py-3 px-8 rounded-full text-sm uppercase tracking-widest w-full transition-all">
+                    Ingresar sin música
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL (Oculto al inicio) -->
+    <div id="main-content" class="hidden relative">
+        
+        <!-- Contenedor de luciérnagas -->
+        <div id="fireflies-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+        <!-- SECCIÓN 1: PORTADA -->
+        <!-- min-h-[100svh] y py-24 aseguran que haya espacio arriba y abajo del nombre -->
+        <section class="min-h-[100svh] flex flex-col items-center justify-center relative z-10 px-6 text-center py-24">
+            <div class="fade-in delay-100 flex flex-col items-center">
+                <p class="font-serif text-2xl text-rose-200/80 mb-2 uppercase tracking-widest">Mis XV Años</p>
+                <!-- padding vertical (py-6) y line-height relajado (leading-normal) para evitar que la cursiva se corte -->
+                <h1 class="font-cursive text-7xl sm:text-8xl md:text-9xl text-gold-gradient drop-shadow-2xl mb-6 tracking-wider py-6 leading-normal">Sofía</h1>
+            </div>
+            
+            <div class="glass-card p-8 rounded-2xl max-w-md mx-auto fade-in delay-300 mt-4">
+                <p class="text-lg md:text-xl text-white/90 leading-relaxed italic font-light">
+                    "Para que esta noche sea perfecta, solo necesito una cosa: tu presencia. Acompáñame a celebrar el inicio de esta nueva etapa de mi vida."
+                </p>
+            </div>
+
+            <!-- Indicador de Scroll -->
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce flex flex-col items-center gap-2 opacity-70">
+                <span class="font-light text-xs tracking-[0.3em] uppercase">Deslizar</span>
+                <i class="ph-light ph-caret-down text-2xl text-dorado-brillante"></i>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: FECHA Y HORA -->
+        <section class="py-20 px-4 relative z-10">
+            <div class="max-w-md mx-auto glass-card rounded-3xl p-10 text-center fade-in">
+                <div class="mb-6 text-dorado text-5xl flex justify-center">
+                    <i class="ph-light ph-calendar-blank"></i>
+                </div>
+                <h2 class="font-serif text-3xl text-gold-gradient mb-8">Cuándo</h2>
+                
+                <div class="space-y-6 font-medium text-lg text-white/90">
+                    <p class="border-b border-white/10 pb-6">
+                        <span class="block text-2xl font-bold mb-2 tracking-wide font-serif">11 de Julio de 2026</span>
+                        <span class="font-light tracking-widest uppercase text-xs text-dorado">Sábado</span>
+                    </p>
+                    <p class="pt-2 flex flex-col items-center justify-center gap-2">
+                        <i class="ph-light ph-clock text-3xl text-dorado mb-1"></i>
+                        <span class="block text-xl tracking-wide font-serif">21:00 hs a 05:00 hs</span>
+                        <span class="font-light tracking-widest uppercase text-xs text-dorado">Argentina</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- CUENTA REGRESIVA TICKCOUNTER -->
+            <div class="max-w-md mx-auto mt-16 text-center fade-in">
+                <div class="glass-card rounded-3xl p-8 relative z-10">
+                    <h3 class="font-serif text-2xl text-gold-gradient mb-6 uppercase tracking-widest">Faltan</h3>
+                    <div id="custom-countdown" class="flex justify-center gap-3 sm:gap-5 text-white font-serif">
+                        <div class="flex flex-col items-center">
+                            <span id="cd-days" class="block text-4xl sm:text-5xl text-dorado drop-shadow-md">00</span>
+                            <span class="text-[10px] sm:text-xs tracking-widest uppercase font-light text-white/70 mt-1">Días</span>
+                        </div>
+                        <div class="text-2xl sm:text-3xl text-dorado/50 font-light mt-1">:</div>
+                        <div class="flex flex-col items-center">
+                            <span id="cd-hours" class="block text-4xl sm:text-5xl text-dorado drop-shadow-md">00</span>
+                            <span class="text-[10px] sm:text-xs tracking-widest uppercase font-light text-white/70 mt-1">Hrs</span>
+                        </div>
+                        <div class="text-2xl sm:text-3xl text-dorado/50 font-light mt-1">:</div>
+                        <div class="flex flex-col items-center">
+                            <span id="cd-minutes" class="block text-4xl sm:text-5xl text-dorado drop-shadow-md">00</span>
+                            <span class="text-[10px] sm:text-xs tracking-widest uppercase font-light text-white/70 mt-1">Min</span>
+                        </div>
+                        <div class="text-2xl sm:text-3xl text-dorado/50 font-light mt-1">:</div>
+                        <div class="flex flex-col items-center">
+                            <span id="cd-seconds" class="block text-4xl sm:text-5xl text-dorado drop-shadow-md">00</span>
+                            <span class="text-[10px] sm:text-xs tracking-widest uppercase font-light text-white/70 mt-1">Seg</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: UBICACIÓN Y DRESS CODE -->
+        <section class="py-16 px-4 relative z-10">
+            <div class="max-w-md mx-auto glass-card rounded-3xl p-10 text-center fade-in">
+                <div class="mb-6 text-dorado text-5xl flex justify-center">
+                    <i class="ph-light ph-map-pin"></i>
+                </div>
+                <h2 class="font-serif text-3xl text-gold-gradient mb-6">Ubicación</h2>
+                
+                <h3 class="text-2xl font-serif mb-3 tracking-wide">Multieventos Maná</h3>
+                <p class="text-white/80 mb-10 font-light text-lg leading-relaxed">Thomás Edison 1560<br>Isidro Casanova</p>
+                
+                <a href="https://www.google.com/maps/place/Multieventos+Man%C3%A1/@-34.703499,-58.6116999,17z/data=!3m1!4b1!4m6!3m5!1s0x95bcc692accbe541:0x465d7b095d0f2eb3!8m2!3d-34.703499!4d-58.6116999!16s%2Fg%2F11c6f0_d3x?entry=ttu&g_ep=EgoyMDI2MDYxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn-gold inline-flex items-center justify-center font-bold py-4 px-8 rounded-full w-full text-xs uppercase tracking-widest">
+                    Ver ubicación <i class="ph ph-map-trifold ml-3 text-lg"></i>
+                </a>
+            </div>
+
+            <!-- CÓDIGO DE VESTIMENTA -->
+            <div class="max-w-md mx-auto mt-12 glass-card rounded-3xl p-8 text-center fade-in">
+                <div class="text-dorado text-4xl mb-4 flex justify-center">
+                    <i class="ph-light ph-coat-hanger"></i>
+                </div>
+                <h2 class="font-serif text-2xl text-gold-gradient mb-4">Código de Vestimenta</h2>
+                <p class="text-xl font-medium tracking-widest uppercase mb-3 text-white">Elegante Sport</p>
+                <p class="text-sm text-rose-200/90 font-light">Sentite cómoda/o y sofisticada/o</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: CONFIRMACIÓN Y RESTRICCIONES -->
+        <section class="py-16 px-4 relative z-10 space-y-12">
+            <!-- Asistencia -->
+            <div class="max-w-md mx-auto text-center fade-in">
+                <h2 class="font-serif text-3xl text-gold-gradient mb-6">Asistencia</h2>
+                <p class="text-white/80 font-light mb-8 text-lg px-4 leading-relaxed">Por favor, confirmá tu asistencia para que podamos organizar todo a la perfección.</p>
+                
+                <button onclick="openModal('rsvp-modal')" class="btn-gold font-bold py-4 px-10 rounded-full text-xs uppercase tracking-widest w-full flex items-center justify-center">
+                    Confirmar asistencia <i class="ph ph-whatsapp-logo ml-3 text-xl align-middle"></i>
+                </button>
+            </div>
+
+            <!-- Menú -->
+            <div class="max-w-md mx-auto glass-card rounded-3xl p-10 text-center fade-in">
+                <div class="text-dorado text-5xl mb-6 flex justify-center">
+                    <i class="ph-light ph-fork-knife"></i>
+                </div>
+                <h2 class="font-serif text-2xl text-white mb-4">Menú Especial</h2>
+                <p class="text-base text-white/70 mb-8 font-light leading-relaxed">Si tenés algún tipo de restricción alimentaria o menú especial, avisanos.</p>
+                
+                <button onclick="openModal('diet-modal')" class="btn-outline font-semibold py-4 px-8 rounded-full w-full text-xs uppercase tracking-widest">
+                    Informar menú especial
+                </button>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: FOTOS -->
+        <section class="py-12 px-4 relative z-10 text-center fade-in">
+            <div class="max-w-md mx-auto glass-card rounded-3xl p-10 border-t border-dorado/30">
+                <div class="flex justify-center mb-6">
+                    <i class="ph-light ph-camera text-5xl text-rose-300"></i>
+                </div>
+                <h2 class="font-serif text-2xl text-gold-gradient mb-4">Compartí tus fotos del evento</h2>
+                <p class="text-base text-white/80 mb-8 font-light leading-relaxed">Ayudame a guardar los mejores recuerdos de esta noche mágica.</p>
+                <a href="https://wa.me/5491132675318?text=Te%20comparto%20mis%20hermosos%20momentos" target="_blank" class="btn-outline inline-flex items-center justify-center font-bold py-4 px-8 rounded-full w-full text-xs uppercase tracking-widest">
+                    Enviar fotos <i class="ph ph-image ml-3 text-lg"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 6: OBSEQUIO (Texto actualizado según requerimiento) -->
+        <section class="py-16 px-4 relative z-10 mb-16 text-center fade-in">
+            <div class="max-w-sm mx-auto">
+                <div class="flex justify-center mb-6">
+                    <i class="ph-light ph-gift text-5xl text-dorado"></i>
+                </div>
+                <!-- TEXTO DEL REGALO EXACTO, CENTRADO Y ADAPTADO -->
+                <p class="text-sm md:text-base text-white/90 font-light mb-8 leading-relaxed px-4 text-center tracking-wide">
+                    "Lo más importante es que vengas....<br>
+                    pero si te gustaría hacerme un regalo,<br>
+                    aquí te dejo una opción"
+                </p>
+                
+                <button onclick="openModal('gift-modal')" class="btn-gold font-bold py-4 px-12 rounded-full tracking-widest uppercase text-xs w-full md:w-auto">
+                    OBSEQUIO
+                </button>
+            </div>
+        </section>
+
+        <footer class="text-center py-10 text-white/40 text-xs font-light relative z-10 tracking-widest uppercase">
+            &copy; 2026 Mis XV Sofía. Todos los derechos reservados.
+        </footer>
+    </div>
+
+    <!-- ==================== MODALES ==================== -->
+
+    <!-- MODAL: RSVP -->
+    <div id="rsvp-modal" class="fixed inset-0 z-[60] bg-verde-oscuro/90 backdrop-blur-md hidden flex items-center justify-center px-4 opacity-0 transition-opacity duration-300">
+        <div class="glass-card w-full max-w-sm rounded-3xl p-8 relative transform scale-95 transition-transform duration-300" id="rsvp-content">
+            <button onclick="closeModal('rsvp-modal')" class="absolute top-5 right-5 text-white/50 hover:text-dorado text-2xl transition-colors">
+                <i class="ph-light ph-x"></i>
+            </button>
+            <h3 class="font-serif text-2xl text-gold-gradient mb-6 text-center">Confirmación</h3>
+            
+            <form onsubmit="submitRSVP(event)" class="space-y-5">
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-white/70 mb-2">Nombre y Apellido</label>
+                    <input type="text" id="rsvp-name" required class="w-full bg-black/30 border border-dorado/30 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-dorado transition-colors font-light">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-white/70 mb-2">¿Asistirá?</label>
+                    <select id="rsvp-confirm" class="w-full bg-black/30 border border-dorado/30 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-dorado appearance-none font-light">
+                        <option value="si" class="bg-verde-oscuro">Sí, confirmo asistencia</option>
+                        <option value="no" class="bg-verde-oscuro">No podré asistir</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-gold font-bold py-4 px-6 rounded-xl w-full mt-6 text-xs uppercase tracking-widest flex items-center justify-center">
+                    Enviar a WhatsApp <i class="ph ph-whatsapp-logo ml-2 text-lg"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: MENÚ -->
+    <div id="diet-modal" class="fixed inset-0 z-[60] bg-verde-oscuro/90 backdrop-blur-md hidden flex items-center justify-center px-4 opacity-0 transition-opacity duration-300">
+        <div class="glass-card w-full max-w-sm rounded-3xl p-8 relative transform scale-95 transition-transform duration-300" id="diet-content">
+            <button onclick="closeModal('diet-modal')" class="absolute top-5 right-5 text-white/50 hover:text-dorado text-2xl transition-colors">
+                <i class="ph-light ph-x"></i>
+            </button>
+            <h3 class="font-serif text-2xl text-gold-gradient mb-6 text-center">Menú Especial</h3>
+            
+            <form onsubmit="submitDiet(event)" class="space-y-5">
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-white/70 mb-2">Nombre y Apellido</label>
+                    <input type="text" id="diet-name" required class="w-full bg-black/30 border border-dorado/30 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-dorado transition-colors font-light">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-white/70 mb-2">Especificar menú</label>
+                    <textarea id="diet-details" required placeholder="Ej: Celíaco, Vegano, etc." rows="3" class="w-full bg-black/30 border border-dorado/30 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-dorado transition-colors font-light"></textarea>
+                </div>
+                <button type="submit" class="btn-gold font-bold py-4 px-6 rounded-xl w-full mt-6 text-xs uppercase tracking-widest flex items-center justify-center">
+                    Enviar a WhatsApp <i class="ph ph-whatsapp-logo ml-2 text-lg"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: OBSEQUIO -->
+    <div id="gift-modal" class="fixed inset-0 z-[60] bg-verde-oscuro/90 backdrop-blur-md hidden flex items-center justify-center px-4 opacity-0 transition-opacity duration-300">
+        <div class="glass-card w-full max-w-sm rounded-3xl p-10 relative text-center transform scale-95 transition-transform duration-300" id="gift-content">
+            <button onclick="closeModal('gift-modal')" class="absolute top-5 right-5 text-white/50 hover:text-dorado text-2xl transition-colors">
+                <i class="ph-light ph-x"></i>
+            </button>
+            <div class="flex justify-center mb-6">
+                <i class="ph-light ph-envelope-open text-5xl text-dorado"></i>
+            </div>
+            <h3 class="font-serif text-2xl text-gold-gradient mb-8">Datos Bancarios</h3>
+            
+            <div class="bg-black/40 rounded-2xl p-6 mb-8 border border-white/10 text-left space-y-5">
+                <div>
+                    <p class="text-[10px] text-white/50 uppercase tracking-widest mb-1">Titular</p>
+                    <p class="font-medium text-lg tracking-wide font-serif">Sofía Ramirez</p>
+                </div>
+                <div>
+                    <p class="text-[10px] text-white/50 uppercase tracking-widest mb-1">Alias</p>
+                    <p class="font-medium text-dorado font-mono flex items-center justify-between text-base">
+                        sofiaagos10
+                        <button onclick="copyText('sofiaagos10')" class="text-white/60 hover:text-white p-2 transition-colors">
+                            <i class="ph-light ph-copy text-xl"></i>
+                        </button>
+                    </p>
+                </div>
+                <div>
+                    <p class="text-[10px] text-white/50 uppercase tracking-widest mb-1">CBU / CVU</p>
+                    <p class="font-medium text-dorado font-mono text-sm flex items-center justify-between">
+                        0000000000000000000000
+                        <button onclick="copyText('0000000000000000000000')" class="text-white/60 hover:text-white p-2 transition-colors">
+                            <i class="ph-light ph-copy text-xl"></i>
+                        </button>
+                    </p>
+                </div>
+            </div>
+            
+            <p id="copy-msg" class="text-xs uppercase tracking-widest text-green-400 font-medium h-5 transition-opacity duration-300 opacity-0">¡Copiado con éxito!</p>
+        </div>
+    </div>
+
+    <script>
+        const WA_LINK = "https://wa.me/541132675318";
+
+        // Inicializar el contador nativo
+        function initCountdown() {
+            // Fecha del evento: 11 de Julio de 2026, 21:00 hs
+            const countDownDate = new Date("July 11, 2026 21:00:00").getTime();
+
+            const x = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = countDownDate - now;
+
+                if (distance < 0) {
+                    clearInterval(x);
+                    document.getElementById("custom-countdown").innerHTML = "<div class='text-2xl text-dorado font-serif tracking-widest uppercase'>¡Llegó el gran día!</div>";
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById("cd-days").innerText = days.toString().padStart(2, '0');
+                document.getElementById("cd-hours").innerText = hours.toString().padStart(2, '0');
+                document.getElementById("cd-minutes").innerText = minutes.toString().padStart(2, '0');
+                document.getElementById("cd-seconds").innerText = seconds.toString().padStart(2, '0');
+            }, 1000);
+        }
+
+        // Iniciar el contador apenas carga la página
+        initCountdown();
+
+        // Ingreso y Música
+        function enterInvitation(playMusic) {
+            const welcome = document.getElementById('welcome-screen');
+            const main = document.getElementById('main-content');
+            
+            if (playMusic) {
+                const audio = document.getElementById('bg-music');
+                audio.volume = 1.0; // El valor debe estar entre 0.0 y 1.0
+                audio.play().catch(e => console.log("Reproducción automática bloqueada", e));
+            }
+
+            welcome.classList.add('opacity-0');
+            setTimeout(() => {
+                welcome.style.display = 'none';
+                main.classList.remove('hidden');
+                initFireflies();
+                initScrollAnimations();
+                window.scrollTo(0, 0); // Ir arriba al mostrar
+            }, 1000);
+        }
+
+        // Animaciones al hacer scroll (Fade-in)
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+            
+            // Forzar visible en los primeros elementos si ya están en pantalla
+            setTimeout(() => {
+                document.querySelectorAll('.fade-in').forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if(rect.top < window.innerHeight) {
+                        el.classList.add('visible');
+                    }
+                });
+            }, 100);
+        }
+
+        // Luciérnagas de fondo
+        function initFireflies() {
+            const container = document.getElementById('fireflies-container');
+            const fireflyCount = 30; // Cantidad de luces
+
+            for (let i = 0; i < fireflyCount; i++) {
+                createFirefly(container);
+            }
+        }
+
+        function createFirefly(container) {
+            const firefly = document.createElement('div');
+            firefly.classList.add('firefly');
+            
+            // Posición y animación aleatoria
+            const size = Math.random() * 4 + 2; 
+            firefly.style.width = `${size}px`;
+            firefly.style.height = `${size}px`;
+            firefly.style.left = `${Math.random() * 100}vw`;
+            firefly.style.animationDuration = `${Math.random() * 10 + 10}s`;
+            firefly.style.animationDelay = `${Math.random() * 10}s`;
+
+            container.appendChild(firefly);
+
+            // Recrear luciérnaga al terminar la animación
+            firefly.addEventListener('animationend', () => {
+                firefly.remove();
+                createFirefly(container);
+            });
+        }
+
+        // Lógica de Modales
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            const content = document.getElementById(id.replace('modal', 'content'));
+            modal.classList.remove('hidden');
+            
+            // Pequeño delay para la animación de entrada
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                content.classList.remove('scale-95');
+                content.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            const content = document.getElementById(id.replace('modal', 'content'));
+            
+            modal.classList.add('opacity-0');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Envíos a WhatsApp
+        function submitRSVP(e) {
+            e.preventDefault();
+            const name = document.getElementById('rsvp-name').value;
+            const confirm = document.getElementById('rsvp-confirm').value;
+            
+            let text = `¡Hola! Soy ${name}. `;
+            if(confirm === 'si') {
+                text += `Confirmo mi asistencia a los XV de Sofía. ¡Ahí estaré! ✨`;
+            } else {
+                text += `Lamentablemente no podré asistir a los XV de Sofía. ¡Que lo pasen hermoso! 💖`;
+            }
+
+            window.open(`${WA_LINK}?text=${encodeURIComponent(text)}`, '_blank');
+            closeModal('rsvp-modal');
+        }
+
+        function submitDiet(e) {
+            e.preventDefault();
+            const name = document.getElementById('diet-name').value;
+            const details = document.getElementById('diet-details').value;
+            
+            const text = `¡Hola! Soy ${name}. Quería avisar que para los XV de Sofía requiero el siguiente menú especial: ${details}. ¡Gracias! 🍽️`;
+
+            window.open(`${WA_LINK}?text=${encodeURIComponent(text)}`, '_blank');
+            closeModal('diet-modal');
+        }
+
+        // Copiar texto al portapapeles
+        function copyText(text) {
+            const tempInput = document.createElement("input");
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            
+            const msg = document.getElementById('copy-msg');
+            msg.classList.remove('opacity-0');
+            setTimeout(() => {
+                msg.classList.add('opacity-0');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
